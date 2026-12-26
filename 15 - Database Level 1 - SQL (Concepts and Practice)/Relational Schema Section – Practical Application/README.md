@@ -17,6 +17,13 @@ The project includes two main designs:
 
 ---
 
+
+<img width="841" height="698" alt="Screenshot 2026-12-26 220221" src="https://github.com/user-attachments/assets/b6c1fa89-d51f-4ad0-81ae-5ae7b46636fa" />
+
+
+
+
+
 ## 2. Course Section Covered
 
 This project applies the following lessons from the **Relational Schema** section of the course:
@@ -265,6 +272,15 @@ The objective of this project is to apply all the lessons covered in the **Relat
 تم استخدام **Draw.io** لرسم التصميمات وتوضيح الكيانات والخصائص والعلاقات، ثم تحويلها إلى جداول مع تحديد الـ **Primary Keys** والـ **Foreign Keys**.
 
 ---
+
+
+<img width="841" height="698" alt="Screenshot 2026-12-26 220221" src="https://github.com/user-attachments/assets/17a5c9e7-60de-41b7-91f5-0afa69e5c391" />
+
+
+
+
+
+
 
 ## 2. Course Section Covered
 
