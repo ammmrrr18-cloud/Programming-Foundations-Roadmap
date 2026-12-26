@@ -232,6 +232,22 @@ ________________________________________________________________________________
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # Simple Clinic Database – Relational Schema Practical Application
 
 ## 1. Project Overview
