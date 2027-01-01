@@ -1,3 +1,275 @@
+# Foreign Key – Practical Application in SQL Server
+
+## 1. Project Overview
+
+This project is a practical application of the **Foreign Key** concept in SQL Server, after studying and understanding its role in creating relationships between tables and maintaining data integrity (Referential Integrity).
+
+The application was implemented using SQL Server, creating four related tables connected through Foreign Keys, while applying different types of Constraints, including a Composite Foreign Key.
+
+The goal of this project is to move from understanding theoretical concepts to applying them practically and writing SQL code independently.
+
+---
+
+## 2. Study References
+
+Two study references were used to understand the Foreign Key concept before starting the practical application.
+
+### First Reference: How Foreign Key Maintains Referential Integrity
+
+**[View the PDF – How Foreign Key Maintains Referential Integrity](https://github.com/ammmrrr18-cloud/Programming-Foundations-Roadmap/blob/main/15%20-%20Database%20Level%201%20-%20SQL%20(Concepts%20and%20Practice)/Misc%201/%20%20Foreign%20Key%20Constraint/how%20foreign%20key%20works.pdf)**
+
+This file focuses on understanding the function of the Foreign Key and its role in maintaining the integrity of relationships between tables.
+
+The topics covered include:
+
+- The concept of Referential Integrity.
+- The role of Foreign Keys in maintaining relationships between tables.
+- Preventing the insertion of values that do not exist in the referenced table.
+- Preventing the deletion of records that are referenced by other records.
+- Understanding `ON DELETE NO ACTION`.
+- Understanding `ON DELETE CASCADE`.
+- The impact of Foreign Keys on deleting data and related tables.
+
+### Second Reference: Foreign Key Constraint – Overview & Practical Implementation in SQL Server
+
+**[View the PDF – Foreign Key Constraint](https://github.com/ammmrrr18-cloud/Programming-Foundations-Roadmap/blob/main/15%20-%20Database%20Level%201%20-%20SQL%20(Concepts%20and%20Practice)/Misc%201/%20%20Foreign%20Key%20Constraint/Foreign-Key-Full.pdf)**
+
+This file focuses on how to work with Foreign Keys practically in SQL Server.
+
+The topics covered include:
+
+- Creating Foreign Keys using `CREATE TABLE`.
+- Defining Foreign Keys next to the Data Type (Column-level).
+- Defining Foreign Keys at the table level (Table-level).
+- Naming Constraints using `CONSTRAINT`.
+- Creating Composite Foreign Keys.
+- Adding Foreign Keys using `ALTER TABLE`.
+- Dropping Foreign Keys using `DROP CONSTRAINT`.
+- Understanding which columns a Foreign Key can reference, such as Primary Keys, UNIQUE Constraints, and eligible UNIQUE Indexes.
+
+---
+
+## 3. Practical Implementation
+
+After studying the two references, I created a training project called:
+
+**Student Course Management**
+
+The project consists of four tables:
+
+1. Students
+2. Courses
+3. Enrollments
+4. Certificates
+
+### First: Students Table
+
+This table is responsible for storing student information.
+
+| Attribute | Data Type | Constraint |
+|---|---|---|
+| StudentID | INT | PRIMARY KEY |
+| StudentName | VARCHAR(100) | NOT NULL |
+| Email | VARCHAR(100) | UNIQUE |
+
+**Constraints Used:**
+
+- `PRIMARY KEY`: To uniquely identify each student.
+- `NOT NULL`: To ensure that a student name is provided.
+- `UNIQUE`: To prevent duplicate email addresses.
+
+### Second: Courses Table
+
+This table is responsible for storing course information.
+
+| Attribute | Data Type | Constraint |
+|---|---|---|
+| CourseID | INT | PRIMARY KEY |
+| CourseName | VARCHAR(100) | NOT NULL |
+| Description | VARCHAR(200) | NULL |
+
+**Constraints Used:**
+
+- `PRIMARY KEY`: To uniquely identify each course.
+- `NOT NULL`: To ensure that a course name is provided.
+- `NULL`: To allow the course description to be optional.
+
+### Third: Enrollments Table
+
+This table is responsible for recording student enrollments in courses and connecting Students with Courses.
+
+| Attribute | Data Type | Constraint |
+|---|---|---|
+| EnrollmentID | INT | PRIMARY KEY |
+| StudentID | INT | FOREIGN KEY |
+| CourseID | INT | FOREIGN KEY |
+| EnrollmentDate | DATE | NOT NULL |
+
+**Constraints Used:**
+
+1. `PRIMARY KEY` on EnrollmentID to uniquely identify each enrollment.
+2. `FOREIGN KEY` on StudentID to establish a relationship with Students.
+3. `FOREIGN KEY` on CourseID to establish a relationship with Courses.
+4. Naming Foreign Key Constraints using `CONSTRAINT`.
+5. `UNIQUE` on the combination of `(StudentID, CourseID)`.
+
+**Why is UNIQUE Important Here?**
+
+A UNIQUE Constraint was added to StudentID and CourseID together to make the combination eligible for referencing through a Composite Foreign Key from the Certificates table.
+
+It also prevents the same student from enrolling in the same course more than once.
+
+### Fourth: Certificates Table
+
+This table is responsible for storing certificate information and linking certificates to student course enrollments.
+
+| Attribute | Data Type | Constraint |
+|---|---|---|
+| CertificateID | INT | PRIMARY KEY |
+| StudentID | INT | Part of a Composite FOREIGN KEY |
+| CourseID | INT | Part of a Composite FOREIGN KEY |
+| IssueDate | DATE | NOT NULL |
+
+**Constraints Used:**
+
+- `PRIMARY KEY`: On CertificateID.
+- `NOT NULL`: On IssueDate.
+- `Composite Foreign Key`: On StudentID and CourseID together.
+
+The Composite Foreign Key connects the two columns in Certificates to the corresponding two columns in Enrollments:
+
+```sql
+CONSTRAINT FK_Certificates_Enrollments
+FOREIGN KEY (StudentID, CourseID)
+REFERENCES Enrollments(StudentID, CourseID)
+```
+
+This ensures that the combination of the student and course exists in the Enrollments table.
+
+---
+
+## 4. Table Relationships
+
+The following relationships were created:
+
+### 1. Students → Enrollments
+
+Connected through:
+
+`StudentID`
+
+- Students is the referenced table.
+- Enrollments contains the Foreign Key.
+
+### 2. Courses → Enrollments
+
+Connected through:
+
+`CourseID`
+
+- Courses is the referenced table.
+- Enrollments contains the Foreign Key.
+
+### 3. Enrollments → Certificates
+
+Connected through:
+
+`StudentID` and `CourseID` together.
+
+A Composite Foreign Key was used to ensure that the student-course combination in the certificate has a matching enrollment record in Enrollments.
+
+---
+
+## 5. Methods of Defining Constraints
+
+During the practical implementation, two different methods of defining Constraints inside `CREATE TABLE` were used and compared.
+
+### Method 1: Column-level
+
+Defining the Constraint directly next to the column and its Data Type.
+
+Example:
+
+```sql
+StudentID INT PRIMARY KEY
+```
+
+Foreign Key example:
+
+```sql
+StudentID INT FOREIGN KEY
+REFERENCES Students(StudentID)
+```
+
+### Method 2: Table-level
+
+Defining the columns first, then writing the Constraints after the column definitions.
+
+Example:
+
+```sql
+StudentID INT,
+
+PRIMARY KEY (StudentID)
+```
+
+Foreign Key example with a named Constraint:
+
+```sql
+CONSTRAINT FK_StudentID
+FOREIGN KEY (StudentID)
+REFERENCES Students(StudentID)
+```
+
+**Note:**
+
+Both methods can perform the same function for Constraints that support both methods. However, Table-level definition allows Constraints to be defined and named separately from the column definitions.
+
+A Composite Foreign Key is defined at the table level because it depends on more than one column together.
+
+---
+
+## 6. Concepts and Skills Applied
+
+Through this project, I applied the following concepts:
+
+- Creating tables using `CREATE TABLE`.
+- Defining Data Types for columns.
+- Using `PRIMARY KEY`.
+- Using `FOREIGN KEY`.
+- Using `UNIQUE`.
+- Using `NOT NULL` and `NULL`.
+- Naming Constraints using `CONSTRAINT`.
+- Creating relationships between multiple tables.
+- Creating a Composite Foreign Key.
+- Adding a Constraint to an existing table using `ALTER TABLE`.
+- Understanding the difference between Column-level and Table-level Constraints.
+
+---
+
+## 7. Project Objective
+
+The main objective of this project is to ensure a practical understanding of Foreign Keys rather than relying only on their theoretical definitions.
+
+The tables and relationships were created manually using SQL Server, applying the concepts studied in the two previous references.
+
+One of the most important concepts applied in this project is understanding that a Foreign Key does not only reference a Primary Key. It can also reference columns qualified by a UNIQUE Constraint or an eligible UNIQUE Index. This is necessary when using a Composite Foreign Key.
+
+---
+
+## Conclusion
+
+This project represents a practical application of Foreign Key Constraints in SQL Server, starting with creating tables and basic Constraints, and progressing to establishing multiple relationships and using a Composite Foreign Key.
+
+This practical implementation helped connect theoretical knowledge with actual execution and understand how to maintain Referential Integrity between different tables.
+
+
+
+
+
+####################################################################################################################################################################
+
+
 
 # Foreign Key – Practical Application in SQL Server
 
@@ -17,7 +289,7 @@
 
 ### الملف الأول: How Foreign Key Maintains Referential Integrity
 
-15 - Database Level 1 - SQL (Concepts and Practice)/Misc 1/  Foreign Key Constraint/how foreign key works.pdf
+**[عرض الملف PDF – How Foreign Key Maintains Referential Integrity](https://github.com/ammmrrr18-cloud/Programming-Foundations-Roadmap/blob/main/15%20-%20Database%20Level%201%20-%20SQL%20(Concepts%20and%20Practice)/Misc%201/%20%20Foreign%20Key%20Constraint/how%20foreign%20key%20works.pdf)**
 
 يركز الملف على فهم وظيفة الـForeign Key ودوره في الحفاظ على سلامة العلاقات بين الجداول.
 
@@ -33,9 +305,7 @@
 
 ### الملف الثاني: Foreign Key Constraint – Overview & Practical Implementation in SQL Server
 
-
-
-15 - Database Level 1 - SQL (Concepts and Practice)/Misc 1/  Foreign Key Constraint/Foreign-Key-Full.pdf
+**[عرض الملف PDF – Foreign Key Constraint](https://github.com/ammmrrr18-cloud/Programming-Foundations-Roadmap/blob/main/15%20-%20Database%20Level%201%20-%20SQL%20(Concepts%20and%20Practice)/Misc%201/%20%20Foreign%20Key%20Constraint/Foreign-Key-Full.pdf)**
 
 يركز الملف على كيفية التعامل مع Foreign Key عمليًا داخل SQL Server.
 
@@ -265,6 +535,3 @@ REFERENCES Students(StudentID)
 يمثل هذا المشروع تطبيقًا عمليًا على Foreign Key Constraint في SQL Server، بدايةً من إنشاء الجداول والقيود الأساسية، وصولًا إلى إنشاء علاقات متعددة واستخدام Composite Foreign Key.
 
 وقد ساعد التطبيق على ربط المعلومات النظرية بالتنفيذ الفعلي، وفهم كيفية الحفاظ على Referential Integrity بين الجداول المختلفة.
-```
-
-**قبل الرفع على GitHub:** استبدل مكان رقم كل ملف برقم الملف الحقيقي عندك، وأضف صورة العلاقات في قسم التطبيق العملي لتوثيق النتيجة التي وصلت إليها.
