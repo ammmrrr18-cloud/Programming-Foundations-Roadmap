@@ -146,7 +146,11 @@ REFERENCES Enrollments(StudentID, CourseID)
 
 This ensures that the combination of the student and course exists in the Enrollments table.
 
----
+
+<img width="1372" height="991" alt="Screenshot 2027-01-01 175900" src="https://github.com/user-attachments/assets/1fb7e455-c7ac-4006-9512-3b6c83b6d1cd" />
+
+
+
 
 ## 4. Table Relationships
 
@@ -419,7 +423,12 @@ REFERENCES Enrollments(StudentID, CourseID)
 
 وبالتالي يتم التحقق من وجود تركيبة الطالب والكورس معًا في جدول Enrollments.
 
----
+
+
+<img width="1372" height="991" alt="Screenshot 2027-01-01 175900" src="https://github.com/user-attachments/assets/1fb7e455-c7ac-4006-9512-3b6c83b6d1cd" />
+
+
+
 
 ## 4. العلاقات بين الجداول (Table Relationships)
 
